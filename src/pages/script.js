@@ -64,10 +64,16 @@ async function createTask (event) {
     };
 };
 
-async function updateTask (id) {
+async function updateTask (id, completed) {
     try {
         const response = await fetch(`${API_URL}/${id}`, {
-            method: "PATCH"
+            method: "PATCH",
+            headers: {
+                "Content-Type" : "application/json"
+            },
+            body: JSON.stringify({
+                completed: !completed
+            })
         });
 
         const result = await response.json();
