@@ -44,10 +44,14 @@ header{
 }
 
 .task-list{
+    display: flex;
+    flex-direction: column;
     list-style: none;
     padding-left: 0;
     max-height: 300px;
+    min-width: 300px;
     overflow: auto;
+    gap: 0.5rem;
 }
 
 li {

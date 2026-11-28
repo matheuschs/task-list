@@ -17,8 +17,10 @@ async function loadTasks () {
                 li.innerHTML = `
                     <h4>title: ${task.title}</h4>
                     <p>${task.description ?? ""}</p>
-                    <button onclick="updateTask()">Complete</button>
-                    <button onclick="deleteTask()">Delete</button>
+                    <button onclick="updateTask(${task.id}, ${task.completed})">
+                        ${task.completed ? "Uncheck" : "Finish"}
+                    </button>
+                    <button onclick="deleteTask(${task.id})">Delete</button>
                     <hr>
                 `;
                 taskList.appendChild(li);
@@ -39,7 +41,7 @@ async function createTask (event) {
     };
 
     try {
-        const response = await fetch("http://localhost:3000/tasks", {
+        const response = await fetch(API_URL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -54,11 +56,55 @@ async function createTask (event) {
             await loadTasks();
             msg.textContent = "Task created suscessfull";
         } else{
-            msg.textContent = "Erro: " + result.message;
+            msg.textContent = `Erro: ${result.message}`;
         };
     } catch (erro) {
         console.log(erro)
         msg.textContent = "Falha ao conectar com o servidor";
+    };
+};
+
+async function updateTask (id) {
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "PATCH"
+        });
+
+        const result = await response.json();
+
+        if(response.ok){
+            form.reset();
+            await loadTasks();
+            msg.textContent = "Task modify suscessfull";
+        } else {
+            msg.textContent = `Erro: ${result.message}`;
+        };
+
+    } catch (erro) {
+        console.log(erro);
+        msg.textContent = "Falha ao conectar com o servidor";       
+    };
+};
+
+async function deleteTask (id) {
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        console.log(result);
+
+        if(response.ok){
+            await loadTasks();
+        } else {
+            console.log(result.message)
+        };
+
+    } catch (erro) {
+        console.log(erro);
+        msg.textContent = "Falha ao conectar  com o servidor";
     };
 };
 
