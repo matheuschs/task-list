@@ -40,6 +40,11 @@ async function createTask (event) {
         description: document.getElementById("task-description").value
     };
 
+    if (taskData.title.trim() === "") {
+        msg.textContent = "fill in the title field";
+        return;
+    };
+
     try {
         const response = await fetch(API_URL, {
             method: "POST",
