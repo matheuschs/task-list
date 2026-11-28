@@ -18,7 +18,7 @@ app.use((err, req, res, next) => {
     res.status(500).json({
         message: "internal server error"
     });
-})
+});
 
 app.listen(3000, () => {
     console.log("O servidor está rodando a porta 3000");

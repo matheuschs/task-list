@@ -54,7 +54,7 @@ async function createTask (event) {
         if(response.ok){
             form.reset();
             await loadTasks();
-            msg.textContent = "Task created suscessfull";
+            msg.textContent = result.message;
         } else{
             msg.textContent = `Erro: ${result.message}`;
         };
@@ -81,7 +81,7 @@ async function updateTask (id, completed) {
         if(response.ok){
             form.reset();
             await loadTasks();
-            msg.textContent = "Task modify suscessfull";
+            msg.textContent = result.message;
         } else {
             msg.textContent = `Erro: ${result.message}`;
         };
@@ -103,6 +103,7 @@ async function deleteTask (id) {
         console.log(result);
 
         if(response.ok){
+            msg.textContent = result.message;
             await loadTasks();
         } else {
             console.log(result.message)
